@@ -92,6 +92,8 @@ a { color: inherit; text-decoration: none; }
 .gate label { display: block; font-size: var(--text-sm); font-weight: 600; margin-bottom: 0.4rem; }
 .gate__row { display: flex; gap: var(--space-1); }
 .gate input { flex: 1; min-width: 0; font: inherit; color: inherit; padding: 0.7rem 0.9rem; border: 1px solid rgba(36, 28, 24, 0.25); border-radius: var(--radius-sm); background: var(--color-bg); }
+/* A masked text field instead of a true password field, so browsers and password managers do not autofill it. */
+.gate__secret { -webkit-text-security: disc; }
 .gate input:focus-visible, .gate button:focus-visible { outline: 2px solid var(--color-accent-deep); outline-offset: 2px; }
 .gate button { font: inherit; font-weight: 600; color: var(--color-white); background: var(--color-accent-deep); border: 0; border-radius: var(--radius-sm); padding: 0.7rem 1.1rem; white-space: nowrap; transition: background var(--duration) var(--ease); }
 .gate button:hover:not(:disabled) { background: var(--color-accent); }
@@ -119,9 +121,9 @@ ${header}
     <h1>This case study is password protected.</h1>
     <p>I share this work by request. Enter the password to view it, or <a href="contact.html">get in touch</a> and I will send it over.</p>
     <form id="gateForm" autocomplete="off">
-      <label for="gatePassword">Password</label>
+      <label for="gateCode">Password</label>
       <div class="gate__row">
-        <input type="password" id="gatePassword" name="password" required autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="gateError">
+        <input type="text" id="gateCode" name="case-study-access" class="gate__secret" required autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other" aria-describedby="gateError">
         <button type="submit" id="gateSubmit">View case study</button>
       </div>
       <p class="gate__error" id="gateError" role="alert"></p>
@@ -139,7 +141,7 @@ ${header}
   var meta = JSON.parse(document.getElementById('lock-meta').textContent);
   var card = document.getElementById('gateCard');
   var form = document.getElementById('gateForm');
-  var input = document.getElementById('gatePassword');
+  var input = document.getElementById('gateCode');
   var button = document.getElementById('gateSubmit');
   var error = document.getElementById('gateError');
 
